@@ -50,7 +50,10 @@ products.forEach((product) => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="
+          add-to-cart-button 
+          button-primary js-add-to-cart-button"
+          data-product-id="${product.id}" data-product-name="${product.name}">
             Add to Cart
           </button>
         </div>`;
@@ -59,3 +62,40 @@ products.forEach((product) => {
 
 //inserting the generated html into the webpage
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
+
+//adding iteractivity to the add to cart button.
+document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
+  button.addEventListener('click', () => {
+
+ 
+
+ const productID = button.dataset.productId;
+ const productName = button.dataset.productName
+
+ let matchingItem;
+
+ cart.forEach((item) => {
+  if (productID === item.id)
+  matchingItem = item;
+ })
+
+if (matchingItem){
+  matchingItem.quantity += 1;
+}else {
+  cart.push({
+    id: productID,
+    productName: productName,
+    quantity: 1
+   });
+   
+}
+
+
+ 
+
+
+ console.log(cart) 
+
+  })
+})
+
