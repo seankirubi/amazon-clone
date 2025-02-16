@@ -64,6 +64,9 @@ products.forEach((product) => {
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 //adding iteractivity to the add to cart button.
+
+
+
 document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
   button.addEventListener('click', () => {
 
@@ -87,15 +90,27 @@ if (matchingItem){
     productName: productName,
     quantity: 1
    });
+
+
    
 }
 
+let cartQuantity = 0;  
 
- 
+ cart.forEach((item) => {
+
+  cartQuantity += item.quantity
+   
+  })
+
+  document.querySelector('.cart-quantity').innerHTML = cartQuantity;
+  
 
 
- console.log(cart) 
+
+
+
 
   })
+  
 })
-
