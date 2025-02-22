@@ -29,7 +29,7 @@ products.forEach((product) => {
           </div>
 
           <div class="product-quantity-container">
-            <select>
+            <select class="js-select-${product.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -69,31 +69,28 @@ document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
   button.addEventListener('click', () => {
+    const {productId} = button.dataset;
+    const {productName} = button.dataset;
 
- 
+    const selectElement = document.querySelector(`.js-select-${productId}`);
+    let cartIncrement = Number(selectElement.value);
 
- const productID = button.dataset.productId;
- const productName = button.dataset.productName
+    let matchingItem;
 
- let matchingItem;
+    cart.forEach((item) => {
+      if (productId === item.id)
+      matchingItem = item;
+    })
 
- cart.forEach((item) => {
-  if (productID === item.id)
-  matchingItem = item;
- })
-
-if (matchingItem){
-  matchingItem.quantity += 1;
-}else {
-  cart.push({
-    id: productID,
-    productName: productName,
-    quantity: 1
-   });
-
-
-   
-}
+    if (matchingItem){
+      matchingItem.quantity += cartIncrement;
+    }else {
+      cart.push({
+        id: productId,
+        productName: productName,
+        quantity: cartIncrement
+      });  
+    }
 
 let cartQuantity = 0;  
 
@@ -104,13 +101,6 @@ let cartQuantity = 0;
   })
 
   document.querySelector('.cart-quantity').innerHTML = cartQuantity;
-  
-
-
-
-
-
-
   })
   
 })
