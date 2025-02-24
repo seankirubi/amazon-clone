@@ -1,10 +1,12 @@
 import {cart, addtocart} from '../data/cart.js';
 import {products} from '../data/products.js';
+import { formatCurrency } from './utils/money.js';
 //save data
 
 
 //generating html for each product in the array
 let productsHTML = ``;
+
 
 products.forEach((product) => {
   productsHTML += `   
@@ -27,7 +29,7 @@ products.forEach((product) => {
           </div>
 
           <div class="product-price">
-            $${(product.priceCents / 100).toFixed(2)}
+            $${formatCurrency(product.priceCents)}
           </div>
 
           <div class="product-quantity-container">
@@ -53,29 +55,33 @@ products.forEach((product) => {
           </div>
 
           <button class="
-          add-to-cart-button 
-          button-primary js-add-to-cart-button"
-          data-product-id="${product.id}" data-product-name="${product.name}">
+              add-to-cart-button 
+              button-primary 
+              js-add-to-cart-button"
+              data-product-id="${product.id}" 
+              data-product-name="${product.name}">
             Add to Cart
           </button>
         </div>`;
         
 });
 
+
+
 //inserting the generated html into the webpage
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 //adding iteractivity to the add to cart button.
     function displayOnWebPage(){
-      let cartQuantity = 0;  
-
+      let cartQuantity = 0;
       cart.forEach((item) => {
         cartQuantity += item.quantity;
   })
 
   document.querySelector('.cart-quantity').innerHTML = cartQuantity;
+ 
     }
-
+    displayOnWebPage();
 
 document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
   button.addEventListener('click', () => {
@@ -86,3 +92,5 @@ document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
   })
   
 })
+
+
