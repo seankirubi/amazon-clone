@@ -33,12 +33,12 @@ export function removeFromCart(productId){
 
         cart.forEach(cartItem => {
           if (productId !== cartItem.id){
-            newArray = cartItem;
+            newArray.push(cartItem);
           };
         });
 
         cart = newArray;
-        console.log(cart)
+        
         
       };
 
